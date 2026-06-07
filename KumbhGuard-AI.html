@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KumbhGuard AI — Emergency Command Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   KUMBHGUARD AI v3 — DESIGN SYSTEM
+   Aesthetic: Cinematic Ops / Sacred Tech
+   Palette: Deep void + molten saffron + ice
+════════════════════════════════════════════ */
+:root {
+  --void: #020508;
+  --deep: #060d18;
+  --navy: #091422;
+  --panel: #0d1d30;
+  --surface: #112238;
+  --lift: #172d44;
+  --rim: rgba(255,255,255,0.05);
+  --rim2: rgba(255,255,255,0.09);
+  --rim3: rgba(255,255,255,0.15);
+
+  --saffron: #FF9500;
+  --saffron-b: #FF6B00;
+  --saffron-l: #FFB347;
+  --saffron-d: rgba(255,149,0,0.12);
+  --saffron-g: rgba(255,149,0,0.3);
+
+  --ice: #00CFFF;
+  --ice-d: rgba(0,207,255,0.1);
+  --green: #00E5A0;
+  --green-d: rgba(0,229,160,0.1);
+  --red: #FF3355;
+  --red-d: rgba(255,51,85,0.1);
+  --amber: #FFBB00;
+  --amber-d: rgba(255,187,0,0.1);
+  --purple: #B06EFF;
+
+  --t1: #EDF2FA;
+  --t2: #7A90AE;
+  --t3: #3A506A;
+  --t4: #1E3048;
+
+  --fh: 'Outfit', sans-serif;
+  --fb: 'Outfit', sans-serif;
+  --fm: 'JetBrains Mono', monospace;
+  --fd: 'Noto Sans Devanagari', sans-serif;
+
+  --r: 10px;
+  --r-sm: 6px;
+  --r-lg: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--void);
+  color: var(--t1);
+  font-family: var(--fh);
+  font-size: 13px;
+}
+
+/* ATMOSPHERIC BACKGROUND */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(255,149,0,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0,207,255,0.03) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+/* GRID TEXTURE */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none; z-index: 0;
+}
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rim3); border-radius: 2px; }
+
+/* ══════════════════════════
+   ONBOARDING / TOUR OVERLAY
+══════════════════════════ */
+#tour-overlay {
+  position: fixed; inset: 0;
+  background: rgba(2,5,8,0.97);
+  z-index: 9000;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeInO 0.4s ease;
+}
+@keyframes fadeInO { from { opacity: 0; } to { opacity: 1; } }
+
+.tour-box {
+  width: 680px; max-width: 95vw;
+  background: var(--panel);
+  border: 1px solid var(--rim2);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,149,0,0.1);
+  position: relative;
+}
+.tour-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--saffron-b), var(--saffron), var(--saffron-l));
+}
+
+.tour-header {
+  padding: 32px 36px 24px;
+  border-bottom: 1px solid var(--rim);
+  display: flex; align-items: center; gap: 18px;
+}
+.tour-logo-big {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--saffron-b), var(--saffron));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 900; color: #fff;
+  box-shadow: 0 8px 32px rgba(255,149,0,0.4);
+  flex-shrink: 0;
+}
+.tour-title-wrap {}
+.tour-main-title {
+  font-size: 26px; font-weight: 900; letter-spacing: 0.02em; line-height: 1;
+  background: linear-gradient(90deg, #fff, var(--saffron-l));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.tour-subtitle { font-size: 12px; color: var(--t3); font-family: var(--fm); margin-top: 5px; letter-spacing: 0.06em; }
+
+/* Steps navigation */
+.tour-steps-nav {
+  display: flex; padding: 0 36px; border-bottom: 1px solid var(--rim); gap: 0;
+}
+.tour-step-tab {
+  padding: 12px 0; margin-right: 24px;
+  font-size: 11px; font-family: var(--fm); font-weight: 700;
+  color: var(--t3); cursor: pointer; position: relative;
+  letter-spacing: 0.06em; border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.tour-step-tab.active { color: var(--saffron); border-bottom-color: var(--saffron); }
+
+.tour-content { padding: 28px 36px; min-height: 280px; }
+.tour-page { display: none; }
+.tour-page.active { display: block; animation: slideIn 0.3s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+
+.tour-page-title {
+  font-size: 20px; font-weight: 800; color: var(--t1); margin-bottom: 8px;
+}
+.tour-page-desc { font-size: 13px; color: var(--t2); line-height: 1.7; margin-bottom: 20px; }
+
+.tour-features {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.tour-feature {
+  background: var(--surface);
+  border: 1px solid var(--rim2);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+  transition: border-color 0.2s;
+}
+.tour-feature:hover { border-color: rgba(255,149,0,0.3); }
+.tf-icon {
+  font-size: 22px; flex-shrink: 0; margin-top: 2px;
+}
+.tf-title { font-size: 13px; font-weight: 700; color: var(--t1); margin-bottom: 3px; }
+.tf-desc { font-size: 11px; color: var(--t2); line-height: 1.5; }
+
+.tour-steps-list { display: flex; flex-direction: column; gap: 12px; }
+.tour-step-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--rim);
+  border-radius: var(--r); padding: 14px 16px;
+}
+.step-num {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--saffron-b), var(--saffron));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #fff;
+}
+.step-title { font-size: 13px; font-weight: 700; color: var(--t1); margin-bottom: 3px; }
+.step-desc { font-size: 11px; color: var(--t2); line-height: 1.55; }
+
+.lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.lang-opt {
+  background: var(--surface); border: 1px solid var(--rim2);
+  border-radius: var(--r-sm); padding: 10px 12px;
+  cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.lang-opt:hover, .lang-opt.picked { background: var(--saffron-d); border-color: var(--saffron); }
+.lang-flag { font-size: 20px; display: block; margin-bottom: 4px; }
+.lang-name { font-size: 11px; font-weight: 700; color: var(--t1); display: block; }
+.lang-native { font-size: 10px; color: var(--t2); font-family: var(--fd); }
+
+.tour-footer {
+  padding: 20px 36px; border-top: 1px solid var(--rim);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.tour-dots { display: flex; gap: 6px; }
+.tour-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--t4); transition: all 0.2s;
+}
+.tour-dot.active { background: var(--saffron); width: 18px; border-radius: 3px; }
+.tour-btns { display: flex; gap: 10px; }
+.btn-tour-skip {
+  padding: 9px 18px; background: transparent;
+  border: 1px solid var(--rim2); border-radius: var(--r-sm);
+  color: var(--t2); font-family: var(--fh); font-size: 13px;
+  font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.btn-tour-skip:hover { border-color: var(--rim3); color: var(--t1); }
+.btn-tour-next {
+  padding: 9px 22px;
+  background: linear-gradient(135deg, var(--saffron-b), var(--saffron));
+  border: none; border-radius: var(--r-sm);
+  color: #fff; font-family: var(--fh); font-size: 13px;
+  font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255,149,0,0.35);
+  transition: all 0.2s;
+}
+.btn-tour-next:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(255,149,0,0.45); }
+
+/* ══════════════════════
+   MAIN APP SHELL
+══════════════════════ */
+.app {
+  display: flex; height: 100vh;
+  position: relative; z-index: 1;
+  opacity: 0; transition: opacity 0.6s ease;
+}
+.app.visible { opacity: 1; }
+
+/* ══════════════════════
+   SIDEBAR
+══════════════════════ */
+.sidebar {
+  width: 240px; min-width: 240px;
+  background: var(--navy);
+  border-right: 1px solid var(--rim);
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+  z-index: 10;
+}
+.sidebar::after {
+  content: '';
+  position: absolute; top: 0; right: 0; width: 1px; height: 100%;
+  background: linear-gradient(180deg, var(--saffron-g), transparent 60%);
+  pointer-events: none;
+}
+
+/* Brand */
+.brand {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--rim);
+}
+.brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.emblem {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--saffron-b), var(--saffron));
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 900; color: #fff;
+  box-shadow: 0 0 24px rgba(255,149,0,0.35);
+  flex-shrink: 0; position: relative;
+}
+.emblem-ring {
+  position: absolute; inset: -3px; border-radius: 14px;
+  border: 1px solid rgba(255,149,0,0.25);
+}
+.brand-name { font-size: 20px; font-weight: 900; letter-spacing: 0.01em; line-height: 1; }
+.brand-name span { color: var(--saffron); }
+.brand-sub { font-size: 9px; color: var(--t3); font-family: var(--fm); letter-spacing: 0.14em; margin-top: 3px; }
+
+.event-badge {
+  background: linear-gradient(135deg, rgba(255,149,0,0.1), rgba(255,107,0,0.06));
+  border: 1px solid rgba(255,149,0,0.18);
+  border-radius: 8px; padding: 9px 12px;
+  position: relative; overflow: hidden;
+}
+.event-badge::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--saffron), transparent);
+}
+.event-name { font-size: 11px; font-weight: 700; color: var(--saffron); letter-spacing: 0.04em; margin-bottom: 3px; }
+.event-meta { font-size: 9px; color: var(--t3); font-family: var(--fm); letter-spacing: 0.08em; }
+
+/* Language Selector in Sidebar */
+.lang-selector {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--rim);
+  display: flex; align-items: center; gap: 8px;
+  position: relative;
+}
+.lang-btn {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--rim2);
+  border-radius: var(--r-sm); padding: 7px 10px;
+  cursor: pointer; transition: all 0.15s; color: var(--t1);
+}
+.lang-btn:hover { border-color: var(--saffron); }
+.lang-flag-sm { font-size: 14px; }
+.lang-current { font-size: 11px; font-weight: 600; flex: 1; text-align: left; }
+.lang-caret { font-size: 9px; color: var(--t3); }
+.lang-dropdown {
+  position: absolute; left: 12px; right: 12px; top: 100%;
+  background: var(--lift); border: 1px solid var(--rim2);
+  border-radius: var(--r); z-index: 100;
+  display: none; overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+.lang-dropdown.open { display: block; animation: dropIn 0.18s ease; }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.lang-opt-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; cursor: pointer;
+  transition: background 0.12s; font-size: 12px; font-weight: 600;
+}
+.lang-opt-item:hover { background: var(--saffron-d); color: var(--saffron); }
+.lang-opt-item.active { background: var(--saffron-d); color: var(--saffron); }
+.lang-native-sm { font-size: 10px; color: var(--t3); font-family: var(--fd); margin-left: auto; }
+
+/* Nav */
+.nav { padding: 10px 12px; flex: 1; overflow-y: auto; }
+.nav-section-label {
+  font-size: 9px; color: var(--t4); letter-spacing: 0.18em;
+  text-transform: uppercase; font-family: var(--fm);
+  padding: 10px 8px 5px; display: flex; align-items: center; gap: 8px;
+}
+.nav-section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--rim);
+}
+.ni {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 8px;
+  cursor: pointer; color: var(--t2);
+  font-size: 13px; font-weight: 600;
+  transition: all 0.16s; margin-bottom: 2px;
+  position: relative;
+}
+.ni:hover { background: var(--surface); color: var(--t1); }
+.ni.active { background: var(--saffron-d); color: var(--saffron); }
+.ni.active .ni-ico { opacity: 1; }
+.ni-ico { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.7; }
+.ni-badge {
+  margin-left: auto; font-size: 9px; font-family: var(--fm);
+  padding: 2px 6px; border-radius: 8px; font-weight: 700;
+}
+.nb-r { background: rgba(255,51,85,0.18); color: var(--red); border: 1px solid rgba(255,51,85,0.3); }
+.nb-a { background: var(--amber-d); color: var(--amber); }
+.nb-p { background: rgba(176,110,255,0.15); color: var(--purple); }
+
+/* Sidebar Footer */
+.sf {
+  padding: 14px 18px;
+  border-top: 1px solid var(--rim);
+  background: linear-gradient(0deg, rgba(255,149,0,0.03), transparent);
+}
+.sf-status { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); flex-shrink: 0;
+  animation: livePulse 2.5s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,160,0.5); }
+  50% { box-shadow: 0 0 0 5px rgba(0,229,160,0); }
+}
+.sf-label { font-size: 10px; color: var(--t2); font-family: var(--fm); letter-spacing: 0.08em; }
+.sf-clock { font-size: 22px; font-family: var(--fm); font-weight: 700; color: var(--t1); letter-spacing: 0.04em; }
+.sf-date { font-size: 9px; color: var(--t3); font-family: var(--fm); margin-top: 3px; }
+
+/* ══════════════════════
+   MAIN AREA
+══════════════════════ */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* TOP BAR */
+.topbar {
+  display: flex; align-items: center;
+  padding: 0 24px; height: 56px;
+  border-bottom: 1px solid var(--rim);
+  background: rgba(9,20,34,0.8);
+  backdrop-filter: blur(12px);
+  gap: 14px; flex-shrink: 0; position: relative; z-index: 5;
+}
+.topbar::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--saffron-g), transparent);
+  pointer-events: none;
+}
+.page-title { font-size: 16px; font-weight: 800; letter-spacing: 0.06em; color: var(--t1); }
+.tb-sep { width: 1px; height: 20px; background: var(--rim2); }
+.tb-chip {
+  padding: 4px 10px; border-radius: 5px;
+  font-size: 10px; font-family: var(--fm); letter-spacing: 0.05em;
+  border: 1px solid var(--rim2); color: var(--t2);
+}
+.tb-chip.g { border-color: rgba(0,229,160,0.25); color: var(--green); background: var(--green-d); }
+.tb-chip.r { border-color: rgba(255,51,85,0.25); color: var(--red); background: var(--red-d); }
+.ml { margin-left: auto; }
+.crowd-box {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 14px;
+  background: rgba(255,51,85,0.07);
+  border: 1px solid rgba(255,51,85,0.2);
+  border-radius: 8px; cursor: pointer;
+}
+.crowd-lbl { font-size: 10px; color: var(--t2); font-family: var(--fm); }
+.crowd-num { font-size: 15px; font-weight: 800; color: var(--red); font-family: var(--fh); }
+.help-btn {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--rim2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--t2); font-size: 14px; font-weight: 700;
+  transition: all 0.15s; font-family: var(--fh);
+}
+.help-btn:hover { border-color: var(--saffron); color: var(--saffron); }
+
+/* ALERT TICKER */
+.ticker {
+  display: flex; align-items: center; gap: 0;
+  height: 34px; flex-shrink: 0; overflow: hidden;
+  background: linear-gradient(90deg, rgba(255,51,85,0.1), rgba(255,51,85,0.05), rgba(255,51,85,0.1));
+  border-bottom: 1px solid rgba(255,51,85,0.15);
+  position: relative;
+}
+.ticker-badge {
+  background: var(--red); color: #fff;
+  font-size: 9px; font-weight: 800; font-family: var(--fm);
+  padding: 3px 10px 3px 14px; letter-spacing: 0.12em; flex-shrink: 0;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+  height: 100%; display: flex; align-items: center;
+}
+.ticker-track { flex: 1; overflow: hidden; }
+.ticker-text {
+  font-size: 11px; color: #FFB3BE; font-family: var(--fm);
+  white-space: nowrap;
+  animation: ticker 28s linear infinite;
+  display: inline-block; padding-left: 100%;
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* CONTENT AREA */
+.content { flex: 1; overflow: hidden; position: relative; }
+.view {
+  display: none; height: 100%; overflow-y: auto;
+  padding: 20px 24px;
+}
+.view.active { display: block; }
+.view-flex { display: none; height: 100%; flex-direction: column; }
+.view-flex.active { display: flex; }
+
+/* ══════════════════════
+   KPI STRIP
+══════════════════════ */
+.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--rim);
+  border-radius: var(--r-lg); padding: 16px 18px;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.kpi:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+.kpi-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.kpi-glow {
+  position: absolute; top: 0; left: 0; right: 0; height: 50%;
+  opacity: 0.04; border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.kpi-bg { position: absolute; right: 14px; bottom: 10px; font-size: 38px; opacity: 0.06; }
+.kpi-lbl { font-size: 10px; color: var(--t3); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--fm); margin-bottom: 8px; }
+.kpi-val { font-size: 36px; font-weight: 900; line-height: 1; color: var(--t1); }
+.kpi-foot { font-size: 10px; color: var(--t3); margin-top: 5px; font-family: var(--fm); }
+
+/* ══════════════════════
+   LAYOUT GRIDS
+══════════════════════ */
+.g2 { display: grid; grid-template-columns: 1fr 360px; gap: 14px; margin-bottom: 14px; }
+.g2e { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.g-col { display: flex; flex-direction: column; gap: 14px; }
+
+/* ══════════════════════
+   CARD
+══════════════════════ */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--rim);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.ch {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 18px; border-bottom: 1px solid var(--rim);
+}
+.ct {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--t1);
+}
+.cb { padding: 14px 18px; }
+.ctag {
+  font-size: 9px; font-family: var(--fm); padding: 3px 8px;
+  border-radius: 4px; border: 1px solid var(--rim2); color: var(--t3);
+  letter-spacing: 0.06em;
+}
+.ctag-r { border-color: rgba(255,51,85,0.3); color: var(--red); background: var(--red-d); }
+.ctag-g { border-color: rgba(0,229,160,0.3); color: var(--green); background: var(--green-d); }
+.ctag-s { border-color: rgba(255,149,0,0.3); color: var(--saffron); background: var(--saffron-d); }
+
+/* ══════════════════════
+   INCIDENTS
+══════════════════════ */
+.inc-scroll { max-height: 440px; overflow-y: auto; }
+.inc {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 18px; border-bottom: 1px solid var(--rim);
+  cursor: pointer; transition: all 0.14s; position: relative;
+}
+.inc:last-child { border-bottom: none; }
+.inc:hover { background: var(--surface); }
+.inc.sel {
+  background: rgba(255,149,0,0.05);
+  border-left: 2px solid var(--saffron);
+}
+.sev-pill {
+  font-size: 8px; font-weight: 800; font-family: var(--fm);
+  padding: 3px 7px; border-radius: 4px; letter-spacing: 0.08em;
+  flex-shrink: 0; margin-top: 2px;
+}
+.s-crit { background: rgba(255,51,85,0.15); color: var(--red); border: 1px solid rgba(255,51,85,0.3); }
+.s-high { background: var(--amber-d); color: var(--amber); border: 1px solid rgba(255,187,0,0.3); }
+.s-med { background: var(--ice-d); color: var(--ice); border: 1px solid rgba(0,207,255,0.3); }
+.s-low { background: var(--green-d); color: var(--green); border: 1px solid rgba(0,229,160,0.25); }
+.inc-body { flex: 1; min-width: 0; }
+.inc-t { font-size: 13px; font-weight: 600; color: var(--t1); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inc-m { font-size: 10px; color: var(--t2); font-family: var(--fm); display: flex; gap: 12px; flex-wrap: wrap; }
+.ai-score-wrap { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+.ai-sn { font-size: 24px; font-weight: 900; line-height: 1; }
+.ai-sl { font-size: 8px; color: var(--t3); font-family: var(--fm); margin-top: 2px; letter-spacing: 0.06em; }
+
+/* ══════════════════════
+   AI TRIAGE PANEL
+══════════════════════ */
+.ai-hd {
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(255,149,0,0.07), rgba(255,107,0,0.03));
+  border-bottom: 1px solid var(--rim);
+  display: flex; align-items: center; gap: 12px;
+}
+.ai-orb {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(255,149,0,0.2), rgba(255,107,0,0.3));
+  border: 1px solid rgba(255,149,0,0.3);
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+.ai-title { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--saffron); }
+.ai-sub { font-size: 10px; color: var(--t3); font-family: var(--fm); margin-top: 2px; }
+.ai-sec { padding: 12px 18px; border-bottom: 1px solid var(--rim); }
+.ai-sec:last-child { border-bottom: none; }
+.sl { font-size: 9px; color: var(--t4); letter-spacing: 0.12em; text-transform: uppercase; font-family: var(--fm); margin-bottom: 8px; }
+.ai-sum { font-size: 12px; color: var(--t2); line-height: 1.7; }
+
+.br { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bn { font-size: 10px; color: var(--t2); width: 96px; flex-shrink: 0; font-family: var(--fm); }
+.bt { flex: 1; height: 4px; background: var(--rim2); border-radius: 2px; overflow: hidden; }
+.bf { height: 100%; border-radius: 2px; transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+.bv { font-size: 9px; font-family: var(--fm); color: var(--t3); width: 24px; text-align: right; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--lift); border: 1px solid var(--rim2);
+  border-radius: 5px; padding: 4px 9px;
+  font-size: 10px; font-family: var(--fm); color: var(--t1);
+}
+.act-txt { font-size: 12px; color: var(--saffron-l); line-height: 1.65; }
+.btn-dispatch {
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, var(--saffron-b), var(--saffron));
+  border: none; border-radius: 8px; color: #fff;
+  font-family: var(--fh); font-size: 14px; font-weight: 800;
+  letter-spacing: 0.06em; cursor: pointer;
+  box-shadow: 0 4px 24px rgba(255,149,0,0.3);
+  transition: all 0.2s;
+}
+.btn-dispatch:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,149,0,0.4); }
+.btn-dispatch.done { background: linear-gradient(135deg, #00A874, var(--green)); }
+
+/* ══════════════════════
+   MAP
+══════════════════════ */
+.map-c { background: var(--surface); border-radius: var(--r); overflow: hidden; height: 230px; }
+.map-c svg { width: 100%; height: 100%; }
+
+/* ══════════════════════
+   RESOURCE ROWS
+══════════════════════ */
+.rr {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 18px; border-bottom: 1px solid var(--rim);
+  transition: background 0.14s;
+}
+.rr:last-child { border-bottom: none; }
+.rr:hover { background: var(--surface); }
+.r-ico { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.r-name { font-size: 12px; font-weight: 600; color: var(--t1); }
+.r-loc { font-size: 10px; color: var(--t3); font-family: var(--fm); }
+.r-tag {
+  margin-left: auto; font-size: 9px; font-family: var(--fm);
+  font-weight: 700; padding: 3px 8px; border-radius: 4px;
+}
+.rt-a { background: var(--green-d); color: var(--green); }
+.rt-d { background: var(--amber-d); color: var(--amber); }
+.rt-b { background: var(--red-d); color: var(--red); }
+
+/* ══════════════════════
+   FORM
+══════════════════════ */
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fl { font-size: 10px; color: var(--t2); letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--fm); }
+.fi, .fs, .ft {
+  background: var(--surface); border: 1px solid var(--rim2);
+  border-radius: 7px; color: var(--t1);
+  padding: 10px 12px; font-family: var(--fh); font-size: 13px;
+  outline: none; width: 100%; transition: border 0.15s, box-shadow 0.15s;
+}
+.fi:focus, .fs:focus, .ft:focus {
+  border-color: var(--saffron);
+  box-shadow: 0 0 0 3px rgba(255,149,0,0.1);
+}
+.fs option { background: var(--surface); }
+.ft { resize: vertical; min-height: 70px; }
+.btn-submit {
+  padding: 12px; width: 100%;
+  background: linear-gradient(135deg, var(--saffron-b), var(--saffron));
+  border: none; border-radius: 8px; color: #fff;
+  font-family: var(--fh); font-size: 15px; font-weight: 800;
+  letter-spacing: 0.06em; cursor: pointer;
+  box-shadow: 0 4px 24px rgba(255,149,0,0.25);
+  transition: all 0.2s; margin-top: 4px;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,149,0,0.35); }
+
+/* ══════════════════════
+   CHART
+══════════════════════ */
+.spark { display: flex; align-items: flex-end; gap: 5px; height: 72px; }
+.sb { flex: 1; border-radius: 3px 3px 0 0; transition: height 0.5s ease; cursor: pointer; }
+.sb:hover { filter: brightness(1.3); }
+
+/* ══════════════════════
+   ALERT LOG
+══════════════════════ */
+.log-r {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 18px; border-bottom: 1px solid var(--rim); font-size: 11px;
+}
+.log-t { color: var(--t3); font-family: var(--fm); flex-shrink: 0; width: 44px; padding-top: 2px; }
+.log-ty {
+  font-size: 8px; font-family: var(--fm); font-weight: 800;
+  padding: 2px 6px; border-radius: 3px; flex-shrink: 0;
+  margin-top: 2px; letter-spacing: 0.06em;
+}
+.lt-ai { background: rgba(176,110,255,0.15); color: var(--purple); }
+.lt-sys { background: var(--ice-d); color: var(--ice); }
+.lt-alert { background: var(--red-d); color: var(--red); }
+.lt-ok { background: var(--green-d); color: var(--green); }
+.log-m { color: var(--t2); line-height: 1.6; font-family: var(--fm); flex: 1; }
+.log-m b { color: var(--t1); }
+
+/* ══════════════════════
+   AI CHAT
+══════════════════════ */
+.chat-msgs {
+  flex: 1; overflow-y: auto; padding: 14px 18px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.cb-wrap { display: flex; }
+.cb-wrap.user { justify-content: flex-end; }
+.cbub {
+  max-width: 82%; padding: 12px 15px; border-radius: 12px;
+  font-size: 12px; line-height: 1.7;
+}
+.cbub.user {
+  background: linear-gradient(135deg, rgba(255,149,0,0.18), rgba(255,107,0,0.12));
+  border: 1px solid rgba(255,149,0,0.2); color: var(--t1);
+  border-radius: 12px 12px 2px 12px;
+}
+.cbub.ai {
+  background: var(--surface); border: 1px solid var(--rim2);
+  color: var(--t2); border-radius: 2px 12px 12px 12px;
+}
+.cbub.ai .ai-tag-sm {
+  font-size: 9px; font-family: var(--fm); color: var(--saffron);
+  margin-bottom: 6px; display: block; letter-spacing: 0.08em;
+}
+.cbub.ai b { color: var(--t1); }
+.chat-bar {
+  display: flex; gap: 10px; padding: 14px 18px;
+  border-top: 1px solid var(--rim);
+  background: var(--panel);
+}
+.chat-in {
+  flex: 1; background: var(--surface); border: 1px solid var(--rim2);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--t1); font-family: var(--fh); font-size: 13px;
+  outline: none; transition: border 0.15s;
+}
+.chat-in:focus { border-color: var(--saffron); }
+.btn-send {
+  padding: 10px 20px; background: linear-gradient(135deg, var(--saffron-b), var(--saffron));
+  border: none; border-radius: 8px; color: #fff;
+  font-family: var(--fh); font-weight: 700; font-size: 13px;
+  cursor: pointer; transition: all 0.15s; flex-shrink: 0;
+}
+.btn-send:hover { transform: translateY(-1px); }
+.btn-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.qpills { display: flex; flex-wrap: wrap; gap: 7px; padding: 12px 18px 0; }
+.qp {
+  padding: 6px 12px; border-radius: 20px;
+  border: 1px solid var(--rim2); background: var(--surface);
+  color: var(--t2); font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.14s;
+}
+.qp:hover { border-color: var(--saffron); color: var(--saffron); background: var(--saffron-d); }
+.typing-bub { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
+.typing-bub span {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--t3);
+  animation: tdot 1.3s ease-in-out infinite;
+}
+.typing-bub span:nth-child(2) { animation-delay: 0.2s; }
+.typing-bub span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes tdot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ══════════════════════
+   HELP MODAL
+══════════════════════ */
+#help-modal {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(2,5,8,0.9);
+  display: none; align-items: center; justify-content: center;
+  animation: fadeInO 0.2s ease;
+}
+#help-modal.open { display: flex; }
+.hm-box {
+  width: 560px; max-width: 95vw; max-height: 90vh;
+  background: var(--panel); border: 1px solid var(--rim2);
+  border-radius: 18px; overflow-y: auto;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+}
+.hm-head {
+  padding: 22px 26px 18px; border-bottom: 1px solid var(--rim);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hm-title { font-size: 18px; font-weight: 800; color: var(--t1); }
+.hm-close {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--rim2);
+  color: var(--t2); cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.hm-close:hover { border-color: var(--red); color: var(--red); }
+.hm-body { padding: 20px 26px; display: flex; flex-direction: column; gap: 16px; }
+.hm-section-title { font-size: 14px; font-weight: 800; color: var(--saffron); margin-bottom: 10px; letter-spacing: 0.04em; }
+.hm-step {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 13px 16px; background: var(--surface);
+  border: 1px solid var(--rim); border-radius: var(--r);
+}
+.hm-step-n {
+  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--saffron-b), var(--saffron));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: #fff;
+}
+.hm-step-title { font-size: 13px; font-weight: 700; color: var(--t1); margin-bottom: 3px; }
+.hm-step-desc { font-size: 11px; color: var(--t2); line-height: 1.6; }
+.shortcut-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--rim); }
+.shortcut-row:last-child { border-bottom: none; }
+.shortcut-key { font-family: var(--fm); font-size: 11px; color: var(--t1); background: var(--lift); border: 1px solid var(--rim2); padding: 3px 9px; border-radius: 4px; }
+.shortcut-desc { font-size: 11px; color: var(--t2); }
+
+/* ══════════════════════
+   NOTIFICATION
+══════════════════════ */
+.notif {
+  position: fixed; top: 20px; right: 20px; z-index: 7000;
+  width: 310px; background: var(--panel);
+  border: 1px solid rgba(255,51,85,0.4);
+  border-radius: 12px; padding: 16px 18px;
+  box-shadow: 0 16px 60px rgba(0,0,0,0.6), 0 0 0 1px var(--rim);
+  transform: translateX(140%);
+  transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+.notif.show { transform: translateX(0); }
+.notif-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.notif-title { font-size: 14px; font-weight: 800; color: var(--red); font-family: var(--fh); }
+.notif-body { font-size: 11px; color: var(--t2); font-family: var(--fm); line-height: 1.6; }
+.notif-close {
+  margin-left: auto; width: 22px; height: 22px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--rim2);
+  cursor: pointer; color: var(--t3); font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.14s; flex-shrink: 0;
+}
+.notif-close:hover { color: var(--t1); }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ ONBOARDING TOUR ════════════════ -->
+<div id="tour-overlay">
+  <div class="tour-box">
+    <div class="tour-header">
+      <div class="tour-logo-big">KG</div>
+      <div class="tour-title-wrap">
+        <div class="tour-main-title">KumbhGuard AI</div>
+        <div class="tour-subtitle">EMERGENCY COMMAND PLATFORM · MAHAKUMBH MP 2028</div>
+      </div>
+    </div>
+    <div class="tour-steps-nav">
+      <div class="tour-step-tab active" data-step="0">WELCOME</div>
+      <div class="tour-step-tab" data-step="1">FEATURES</div>
+      <div class="tour-step-tab" data-step="2">HOW TO USE</div>
+      <div class="tour-step-tab" data-step="3">LANGUAGE</div>
+    </div>
+    <div class="tour-content">
+
+      <!-- Page 0: Welcome -->
+      <div class="tour-page active" id="tp-0">
+        <div class="tour-page-title">Welcome to KumbhGuard AI 🛡️</div>
+        <div class="tour-page-desc">
+          India's most advanced AI-powered emergency response platform, built specifically for <strong style="color:var(--saffron)">Mahakumbh Madhya Pradesh 2028</strong> — where 10+ million pilgrims converge at Ujjain.
+          <br><br>
+          This platform gives emergency commanders real-time incident intelligence, AI-driven triage, resource coordination, and multilingual communication — all in one command center.
+        </div>
+        <div class="tour-features">
+          <div class="tour-feature"><div class="tf-icon">🚨</div><div><div class="tf-title">Live Incident Feed</div><div class="tf-desc">Real-time incidents with AI priority scores 0–100</div></div></div>
+          <div class="tour-feature"><div class="tf-icon">🤖</div><div><div class="tf-title">AI Triage Engine</div><div class="tf-desc">Multi-factor risk analysis & dispatch recommendations</div></div></div>
+          <div class="tour-feature"><div class="tf-icon">🗺️</div><div><div class="tf-title">Zone Density Map</div><div class="tf-desc">Live crowd heatmap across all 4 event zones</div></div></div>
+          <div class="tour-feature"><div class="tf-icon">💬</div><div><div class="tf-title">Multilingual AI Chat</div><div class="tf-desc">Ask in Hindi, English, or your language</div></div></div>
+          <div class="tour-feature"><div class="tf-icon">🚑</div><div><div class="tf-title">Resource Tracker</div><div class="tf-desc">31 units: Ambulances, Police, Fire Brigade</div></div></div>
+          <div class="tour-feature"><div class="tf-icon">📋</div><div><div class="tf-title">Incident Reporting</div><div class="tf-desc">Field officers report & get instant AI triage</div></div></div>
+        </div>
+      </div>
+
+      <!-- Page 1: Features -->
+      <div class="tour-page" id="tp-1">
+        <div class="tour-page-title">Platform Capabilities</div>
+        <div class="tour-page-desc">Every screen is designed for speed, clarity, and life-saving decisions under pressure.</div>
+        <div class="tour-steps-list">
+          <div class="tour-step-item">
+            <div class="step-num">①</div>
+            <div><div class="step-title">📊 Operations Dashboard</div><div class="step-desc">5 live KPIs + incident feed + AI analysis panel + zone density heatmap with animated crowd surge detection. Your command center overview.</div></div>
+          </div>
+          <div class="tour-step-item">
+            <div class="step-num">②</div>
+            <div><div class="step-title">⚠️ Incident Management</div><div class="step-desc">Filter by severity (Critical/High/Medium/Low). Click any incident to see full AI triage: risk factors, resource recommendations, and one-click dispatch.</div></div>
+          </div>
+          <div class="tour-step-item">
+            <div class="step-num">③</div>
+            <div><div class="step-title">🤖 AI Assistant (Multilingual)</div><div class="step-desc">Ask in Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, or English. AI has real-time context of all incidents and resources.</div></div>
+          </div>
+          <div class="tour-step-item">
+            <div class="step-num">④</div>
+            <div><div class="step-title">📝 Report Incident</div><div class="step-desc">Field officers fill a quick form. AI instantly scores priority, suggests resources, and generates a dispatch plan in under 2 seconds.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 2: How to Use -->
+      <div class="tour-page" id="tp-2">
+        <div class="tour-page-title">How to Use KumbhGuard AI</div>
+        <div class="tour-page-desc">Follow these steps to coordinate emergency response effectively.</div>
+        <div class="tour-steps-list">
+          <div class="tour-step-item"><div class="step-num">1</div><div><div class="step-title">Monitor the Dashboard</div><div class="step-desc">Start here. Watch the KPIs and incident feed. Red = Critical, Yellow = High. Click incidents to read AI analysis on the right panel.</div></div></div>
+          <div class="tour-step-item"><div class="step-num">2</div><div><div class="step-title">Select & Triage Incidents</div><div class="step-desc">Click any incident → AI panel shows risk score, factors, recommended resources. Hit "Dispatch Resources" to deploy units.</div></div></div>
+          <div class="tour-step-item"><div class="step-num">3</div><div><div class="step-title">Ask the AI Assistant</div><div class="step-desc">Go to AI Assistant. Type or use quick-prompt buttons. Ask "What needs immediate attention?" or "Generate a situation report." Choose your language from the sidebar.</div></div></div>
+          <div class="tour-step-item"><div class="step-num">4</div><div><div class="step-title">Report New Incidents</div><div class="step-desc">Go to Report Incident. Fill the form → click Submit → AI triages instantly. New incident appears live in the dashboard.</div></div></div>
+          <div class="tour-step-item"><div class="step-num">5</div><div><div class="step-title">Track Resources</div><div class="step-desc">Resources screen shows all 31 units with live status. Green = Available, Yellow = Dispatched, Red = Busy.</div></div></div>
+        </div>
+      </div>
+
+      <!-- Page 3: Language -->
+      <div class="tour-page" id="tp-3">
+        <div class="tour-page-title">Select Your Language</div>
+        <div class="tour-page-desc">KumbhGuard AI supports 8 languages. The AI Assistant will respond in your chosen language. You can also change this anytime from the sidebar.</div>
+        <div class="lang-grid" id="tour-lang-grid">
+          <div class="lang-opt picked" data-lang="en" data-name="English" data-flag="🇬🇧" onclick="pickLang(this)"><span class="lang-flag">🇬🇧</span><span class="lang-name">English</span><span class="lang-native">English</span></div>
+          <div class="lang-opt" data-lang="hi" data-name="Hindi" data-flag="🇮🇳" onclick="pickLang(this)"><span class="lang-flag">🇮🇳</span><span class="lang-name">Hindi</span><span class="lang-native">हिन्दी</span></div>
+          <div class="lang-opt" data-lang="mr" data-name="Marathi" data-flag="🇮🇳" onclick="pickLang(this)"><span class="lang-flag">🪔</span><span class="lang-name">Marathi</span><span class="lang-native">मराठी</span></div>
+          <div class="lang-opt" data-lang="gu" data-name="Gujarati" data-flag="🇮🇳" onclick="pickLang(this)"><span class="lang-flag">🌼</span><span class="lang-name">Gujarati</span><span class="lang-native">ગુજરાતી</span></div>
+          <div class="lang-opt" data-lang="bn" data-name="Bengali" data-flag="🇮🇳" onclick="pickLang(this)"><span class="lang-flag">🎋</span><span class="lang-name">Bengali</span><span class="lang-native">বাংলা</span></div>
+          <div class="lang-opt" data-lang="ta" data-name="Tamil" data-flag="🇮🇳" onclick="pickLang(this)"><span class="lang-flag">🏛️</span><span class="lang-name">Tamil</span><span class="lang-native">தமிழ்</span></div>
+          <div class="lang-opt" data-lang="te" data-name="Telugu" data-flag="🇮🇳" onclick="pickLang(this)"><span class="lang-flag">🔱</span><span class="lang-name">Telugu</span><span class="lang-native">తెలుగు</span></div>
+          <div class="lang-opt" data-lang="ur" data-name="Urdu" data-flag="🇮🇳" onclick="pickLang(this)"><span class="lang-flag">☪️</span><span class="lang-name">Urdu</span><span class="lang-native">اردو</span></div>
+        </div>
+        <div style="margin-top:14px;padding:12px 14px;background:var(--surface);border-radius:var(--r);border:1px solid var(--rim2);">
+          <div style="font-size:11px;color:var(--t2);line-height:1.7;">
+            💡 <strong style="color:var(--t1);">Tip:</strong> Language affects the AI Assistant responses. All dashboards, labels, and system text remain in English for operational clarity. You can switch languages anytime from the sidebar dropdown.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-footer">
+      <div class="tour-dots">
+        <div class="tour-dot active" id="td-0"></div>
+        <div class="tour-dot" id="td-1"></div>
+        <div class="tour-dot" id="td-2"></div>
+        <div class="tour-dot" id="td-3"></div>
+      </div>
+      <div class="tour-btns">
+        <button class="btn-tour-skip" onclick="closeTour()">Skip Tour</button>
+        <button class="btn-tour-next" id="tour-next-btn" onclick="tourNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ HELP MODAL ════════════════ -->
+<div id="help-modal">
+  <div class="hm-box">
+    <div class="hm-head">
+      <div class="hm-title">📖 Platform Guide</div>
+      <div class="hm-close" onclick="document.getElementById('help-modal').classList.remove('open')">✕</div>
+    </div>
+    <div class="hm-body">
+      <div>
+        <div class="hm-section-title">🧭 Navigation Guide</div>
+        <div class="tour-steps-list" style="gap:8px;">
+          <div class="hm-step"><div class="hm-step-n">①</div><div><div class="hm-step-title">Dashboard</div><div class="hm-step-desc">Main overview with live KPIs, incident feed, AI triage panel, zone map, and trend charts. Your primary command screen.</div></div></div>
+          <div class="hm-step"><div class="hm-step-n">②</div><div><div class="hm-step-title">Live Incidents</div><div class="hm-step-desc">Filterable list of all active incidents by severity. Sorted by AI priority score (highest = most urgent).</div></div></div>
+          <div class="hm-step"><div class="hm-step-n">③</div><div><div class="hm-step-title">Resources</div><div class="hm-step-desc">Live status board for all 31 response units across ambulances, police, fire brigade, and medical posts.</div></div></div>
+          <div class="hm-step"><div class="hm-step-n">④</div><div><div class="hm-step-title">Report Incident</div><div class="hm-step-desc">Field officer tool. Fill the form and submit — AI scores priority, recommends resources, generates dispatch plan instantly.</div></div></div>
+          <div class="hm-step"><div class="hm-step-n">⑤</div><div><div class="hm-step-title">AI Assistant</div><div class="hm-step-desc">Conversational AI with full situational awareness. Ask in your language using the sidebar language selector.</div></div></div>
+          <div class="hm-step"><div class="hm-step-n">⑥</div><div><div class="hm-step-title">Alert Log</div><div class="hm-step-desc">Chronological log of all AI alerts, dispatches, and system events. Color-coded by type.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="hm-section-title">🌐 Language Settings</div>
+        <div style="font-size:12px;color:var(--t2);line-height:1.7;padding:12px 14px;background:var(--surface);border-radius:var(--r);border:1px solid var(--rim);">
+          Use the language selector in the sidebar to switch the AI Assistant's response language. Supported: English, Hindi (हिन्दी), Marathi, Gujarati, Bengali, Tamil, Telugu, Urdu. All UI labels remain in English for operational clarity.
+        </div>
+      </div>
+      <div>
+        <div class="hm-section-title">⚡ AI Score Guide</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--red-d);border:1px solid rgba(255,51,85,0.2);border-radius:6px;"><span style="font-family:var(--fm);font-weight:800;color:var(--red);font-size:13px;">80–100</span><span style="font-size:12px;color:var(--t2);">CRITICAL — Deploy immediately. Life at risk.</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--amber-d);border:1px solid rgba(255,187,0,0.2);border-radius:6px;"><span style="font-family:var(--fm);font-weight:800;color:var(--amber);font-size:13px;">60–79</span><span style="font-size:12px;color:var(--t2);">HIGH — Dispatch within 2 minutes.</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--ice-d);border:1px solid rgba(0,207,255,0.2);border-radius:6px;"><span style="font-family:var(--fm);font-weight:800;color:var(--ice);font-size:13px;">40–59</span><span style="font-size:12px;color:var(--t2);">MEDIUM — Monitor and prepare resources.</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--green-d);border:1px solid rgba(0,229,160,0.2);border-radius:6px;"><span style="font-family:var(--fm);font-weight:800;color:var(--green);font-size:13px;">0–39</span><span style="font-size:12px;color:var(--t2);">LOW — Note and assign when available.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ NOTIFICATION ════════════════ -->
+<div class="notif" id="notif">
+  <div class="notif-head">
+    <div style="font-size:18px;">🚨</div>
+    <div class="notif-title">CRITICAL ALERT</div>
+    <div class="notif-close" onclick="this.closest('.notif').classList.remove('show')">✕</div>
+  </div>
+  <div class="notif-body">Crowd surge at Triveni Sangam. AI Score: <b style="color:var(--red)">97/100</b>. Rapid Response units deployed. ETA: 4 min.</div>
+</div>
+
+<!-- ════════════════ APP SHELL ════════════════ -->
+<div class="app" id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-row">
+        <div class="emblem">KG<div class="emblem-ring"></div></div>
+        <div>
+          <div class="brand-name">Kumbh<span>Guard</span></div>
+          <div class="brand-sub">AI COMMAND CENTER</div>
+        </div>
+      </div>
+      <div class="event-badge">
+        <div class="event-name">⚡ MAHAKUMBH MP 2028</div>
+        <div class="event-meta">UJJAIN · PHASE 2 · 4 ZONES ACTIVE</div>
+      </div>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="lang-selector">
+      <div class="lang-btn" onclick="toggleLangDrop()">
+        <span class="lang-flag-sm" id="sb-flag">🇬🇧</span>
+        <span class="lang-current" id="sb-lang">English</span>
+        <span class="lang-caret">▾</span>
+      </div>
+      <div class="lang-dropdown" id="lang-drop">
+        <div class="lang-opt-item active" data-lang="en" data-flag="🇬🇧" onclick="setLang(this)"><span>🇬🇧</span><span>English</span><span class="lang-native-sm">English</span></div>
+        <div class="lang-opt-item" data-lang="hi" data-flag="🇮🇳" onclick="setLang(this)"><span>🇮🇳</span><span>Hindi</span><span class="lang-native-sm">हिन्दी</span></div>
+        <div class="lang-opt-item" data-lang="mr" data-flag="🪔" onclick="setLang(this)"><span>🪔</span><span>Marathi</span><span class="lang-native-sm">मराठी</span></div>
+        <div class="lang-opt-item" data-lang="gu" data-flag="🌼" onclick="setLang(this)"><span>🌼</span><span>Gujarati</span><span class="lang-native-sm">ગુજરાતી</span></div>
+        <div class="lang-opt-item" data-lang="bn" data-flag="🎋" onclick="setLang(this)"><span>🎋</span><span>Bengali</span><span class="lang-native-sm">বাংলা</span></div>
+        <div class="lang-opt-item" data-lang="ta" data-flag="🏛️" onclick="setLang(this)"><span>🏛️</span><span>Tamil</span><span class="lang-native-sm">தமிழ்</span></div>
+        <div class="lang-opt-item" data-lang="te" data-flag="🔱" onclick="setLang(this)"><span>🔱</span><span>Telugu</span><span class="lang-native-sm">తెలుగు</span></div>
+        <div class="lang-opt-item" data-lang="ur" data-flag="☪️" onclick="setLang(this)"><span>☪️</span><span>Urdu</span><span class="lang-native-sm">اردو</span></div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section-label">Command</div>
+      <div class="ni active" onclick="goto('dashboard',this)">
+        <svg class="ni-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Dashboard
+      </div>
+      <div class="ni" onclick="goto('incidents',this)">
+        <svg class="ni-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></svg>
+        Live Incidents
+        <span class="ni-badge nb-r" id="nb-inc">7</span>
+      </div>
+      <div class="ni" onclick="goto('resources',this)">
+        <svg class="ni-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Resources
+      </div>
+      <div class="ni" onclick="goto('report',this)">
+        <svg class="ni-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        Report Incident
+      </div>
+      <div class="nav-section-label">Intelligence</div>
+      <div class="ni" onclick="goto('ai',this)">
+        <svg class="ni-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        AI Assistant
+        <span class="ni-badge nb-p">AI</span>
+      </div>
+      <div class="ni" onclick="goto('alerts',this)">
+        <svg class="ni-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        Alert Log
+        <span class="ni-badge nb-a" id="nb-alert">9</span>
+      </div>
+    </nav>
+
+    <div class="sf">
+      <div class="sf-status">
+        <div class="live-dot"></div>
+        <div class="sf-label">ALL SYSTEMS LIVE</div>
+      </div>
+      <div class="sf-clock" id="clk">--:--:--</div>
+      <div class="sf-date" id="dt">Mahakumbh 2028</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="page-title" id="pgtitle">OPERATIONS DASHBOARD</div>
+      <div class="tb-sep"></div>
+      <span class="tb-chip g">AI ONLINE</span>
+      <span class="tb-chip">4/4 ZONES</span>
+      <div class="ml" style="display:flex;gap:10px;align-items:center;">
+        <div class="crowd-box">
+          <div class="crowd-lbl">CROWD DENSITY</div>
+          <div class="crowd-num" id="cd">84%</div>
+        </div>
+        <span class="tb-chip g">COMMS OK</span>
+        <div class="help-btn" onclick="document.getElementById('help-modal').classList.add('open')" title="Help & Guide">?</div>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <div class="ticker-badge">⚠ LIVE</div>
+      <div class="ticker-track">
+        <span class="ticker-text">
+          🔴 INC-001 CRITICAL: Stampede risk Triveni Sangam — 3 units deployed — ETA 4 min &nbsp;&nbsp;&nbsp;
+          ⚠️ INC-002: Cardiac arrest Zone B — AMB-04 dispatched &nbsp;&nbsp;&nbsp;
+          🔍 CCTV AI: Lost child scan active — 14% complete &nbsp;&nbsp;&nbsp;
+          🔥 INC-004: Fire Zone C Ram Ghat — FE-01 on scene &nbsp;&nbsp;&nbsp;
+          📊 AI Density Alert: Zone A at 84% — Monitoring &nbsp;&nbsp;&nbsp;
+          🔴 INC-001 CRITICAL: Stampede risk Triveni Sangam — 3 units deployed — ETA 4 min
+        </span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="view active" id="view-dashboard">
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-bar" style="background:linear-gradient(90deg,var(--red),transparent)"></div>
+            <div class="kpi-glow" style="background:var(--red)"></div>
+            <div class="kpi-bg">🚨</div>
+            <div class="kpi-lbl">Active Incidents</div>
+            <div class="kpi-val" style="color:#FF8099;" id="kpi-inc">7</div>
+            <div class="kpi-foot">↑2 from last hour</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-bar" style="background:linear-gradient(90deg,var(--amber),transparent)"></div>
+            <div class="kpi-glow" style="background:var(--amber)"></div>
+            <div class="kpi-bg">👥</div>
+            <div class="kpi-lbl">Peak Density</div>
+            <div class="kpi-val" style="color:var(--amber);">84<span style="font-size:18px">%</span></div>
+            <div class="kpi-foot">Triveni Sangam</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-bar" style="background:linear-gradient(90deg,var(--green),transparent)"></div>
+            <div class="kpi-glow" style="background:var(--green)"></div>
+            <div class="kpi-bg">✅</div>
+            <div class="kpi-lbl">Units Ready</div>
+            <div class="kpi-val" style="color:var(--green);">23</div>
+            <div class="kpi-foot">of 31 deployed</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-bar" style="background:linear-gradient(90deg,var(--ice),transparent)"></div>
+            <div class="kpi-glow" style="background:var(--ice)"></div>
+            <div class="kpi-bg">⚡</div>
+            <div class="kpi-lbl">Avg Response</div>
+            <div class="kpi-val" style="color:var(--ice);">4.2<span style="font-size:16px">m</span></div>
+            <div class="kpi-foot">Target ≤5 min</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-bar" style="background:linear-gradient(90deg,var(--purple),transparent)"></div>
+            <div class="kpi-glow" style="background:var(--purple)"></div>
+            <div class="kpi-bg">🤖</div>
+            <div class="kpi-lbl">AI Accuracy</div>
+            <div class="kpi-val" style="color:var(--purple);">96<span style="font-size:18px">%</span></div>
+            <div class="kpi-foot">Triage confidence</div>
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="card">
+            <div class="ch"><div class="ct">Live Incident Feed</div><span class="ctag ctag-r">7 ACTIVE</span></div>
+            <div class="inc-scroll" id="inc-feed"></div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;">
+            <div class="ai-hd">
+              <div class="ai-orb">🤖</div>
+              <div><div class="ai-title">AI TRIAGE ENGINE</div><div class="ai-sub">Click incident for analysis</div></div>
+            </div>
+            <div id="ai-panel" style="flex:1;overflow-y:auto;">
+              <div style="padding:32px 18px;text-align:center;color:var(--t3);font-family:var(--fm);font-size:11px;line-height:2.2;">
+                ← Select an incident<br>to view AI analysis
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="card">
+            <div class="ch"><div class="ct">Zone Density Map</div><span class="ctag ctag-r">LIVE</span></div>
+            <div style="padding:10px;">
+              <div class="map-c">
+                <svg viewBox="0 0 580 225" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="rga" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF3355" stop-opacity="0.4"/><stop offset="100%" stop-color="#FF3355" stop-opacity="0"/></radialGradient>
+                    <radialGradient id="rgb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFBB00" stop-opacity="0.28"/><stop offset="100%" stop-color="#FFBB00" stop-opacity="0"/></radialGradient>
+                    <radialGradient id="rgc" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00CFFF" stop-opacity="0.2"/><stop offset="100%" stop-color="#00CFFF" stop-opacity="0"/></radialGradient>
+                    <radialGradient id="rgd" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00E5A0" stop-opacity="0.18"/><stop offset="100%" stop-color="#00E5A0" stop-opacity="0"/></radialGradient>
+                    <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+                  </defs>
+                  <rect width="580" height="225" fill="#091422"/>
+                  <!-- Grid -->
+                  <line x1="145" y1="0" x2="145" y2="225" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                  <line x1="290" y1="0" x2="290" y2="225" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                  <line x1="435" y1="0" x2="435" y2="225" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                  <!-- River -->
+                  <path d="M0 152 Q80 133 165 148 Q265 165 368 150 Q465 136 580 154" stroke="#1e3a8a" stroke-width="24" fill="none" opacity="0.55"/>
+                  <path d="M0 152 Q80 133 165 148 Q265 165 368 150 Q465 136 580 154" stroke="#3b82f6" stroke-width="7" fill="none" opacity="0.3"/>
+                  <path d="M0 152 Q80 133 165 148 Q265 165 368 150 Q465 136 580 154" stroke="rgba(147,197,253,0.1)" stroke-width="18" fill="none"/>
+                  <text x="215" y="160" fill="#60a5fa" font-size="8" font-family="JetBrains Mono" opacity="0.55" letter-spacing="2">NARMADA RIVER</text>
+                  <!-- Zone A Heatmap -->
+                  <ellipse cx="102" cy="78" rx="78" ry="58" fill="url(#rga)"/>
+                  <rect x="38" y="26" width="126" height="95" rx="10" fill="rgba(255,51,85,0.1)" stroke="#FF3355" stroke-width="1.5" stroke-dasharray="none"/>
+                  <text x="101" y="58" text-anchor="middle" fill="#FF8099" font-family="Outfit" font-size="13" font-weight="800" letter-spacing="1">ZONE A</text>
+                  <text x="101" y="73" text-anchor="middle" fill="#FFA0B0" font-family="JetBrains Mono" font-size="8" letter-spacing="1">TRIVENI SANGAM</text>
+                  <text x="101" y="90" text-anchor="middle" fill="#FF3355" font-family="Outfit" font-size="11" font-weight="800">84% ⚠</text>
+                  <circle cx="101" cy="70" r="50" stroke="#FF3355" stroke-width="1" fill="none" opacity="0.4"><animate attributeName="r" values="50;66;50" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="2.2s" repeatCount="indefinite"/></circle>
+                  <!-- Zone B -->
+                  <ellipse cx="245" cy="72" rx="66" ry="52" fill="url(#rgb)"/>
+                  <rect x="186" y="26" width="118" height="90" rx="10" fill="rgba(255,187,0,0.08)" stroke="#FFBB00" stroke-width="1.5"/>
+                  <text x="245" y="56" text-anchor="middle" fill="#FFBB00" font-family="Outfit" font-size="13" font-weight="800" letter-spacing="1">ZONE B</text>
+                  <text x="245" y="71" text-anchor="middle" fill="#FCD34D" font-family="JetBrains Mono" font-size="8">MAHAKALESHWAR</text>
+                  <text x="245" y="87" text-anchor="middle" fill="#FFBB00" font-family="Outfit" font-size="11" font-weight="700">67%</text>
+                  <!-- Zone C -->
+                  <ellipse cx="382" cy="73" rx="60" ry="49" fill="url(#rgc)"/>
+                  <rect x="328" y="29" width="110" height="86" rx="10" fill="rgba(0,207,255,0.07)" stroke="#00CFFF" stroke-width="1.5"/>
+                  <text x="383" y="58" text-anchor="middle" fill="#00CFFF" font-family="Outfit" font-size="13" font-weight="800" letter-spacing="1">ZONE C</text>
+                  <text x="383" y="73" text-anchor="middle" fill="#7DD3FC" font-family="JetBrains Mono" font-size="8">RAM GHAT</text>
+                  <text x="383" y="88" text-anchor="middle" fill="#7DD3FC" font-family="Outfit" font-size="11" font-weight="700">45%</text>
+                  <!-- Zone D -->
+                  <ellipse cx="510" cy="75" rx="55" ry="46" fill="url(#rgd)"/>
+                  <rect x="462" y="33" width="104" height="82" rx="10" fill="rgba(0,229,160,0.06)" stroke="#00E5A0" stroke-width="1.5"/>
+                  <text x="514" y="62" text-anchor="middle" fill="#00E5A0" font-family="Outfit" font-size="13" font-weight="800" letter-spacing="1">ZONE D</text>
+                  <text x="514" y="76" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono" font-size="8">BRAHMA GHAT</text>
+                  <text x="514" y="91" text-anchor="middle" fill="#6EE7B7" font-family="Outfit" font-size="11" font-weight="700">22%</text>
+                  <!-- Units -->
+                  <circle cx="78" cy="178" r="5" fill="#3b82f6" filter="url(#glow)"/><text x="78" y="192" text-anchor="middle" fill="#93c5fd" font-size="7" font-family="JetBrains Mono">AMB-1</text>
+                  <circle cx="160" cy="182" r="5" fill="#00E5A0" filter="url(#glow)"/><text x="160" y="196" text-anchor="middle" fill="#6ee7b7" font-size="7" font-family="JetBrains Mono">PU-02</text>
+                  <circle cx="285" cy="178" r="5" fill="#FFBB00" filter="url(#glow)"/><text x="285" y="192" text-anchor="middle" fill="#FCD34D" font-size="7" font-family="JetBrains Mono">FE-01</text>
+                  <circle cx="425" cy="180" r="5" fill="#B06EFF" filter="url(#glow)"/><text x="425" y="194" text-anchor="middle" fill="#C084FC" font-size="7" font-family="JetBrains Mono">MED-4</text>
+                  <!-- Legend -->
+                  <rect x="8" y="206" width="7" height="7" rx="1" fill="rgba(255,51,85,0.7)"/><text x="19" y="213" fill="#7A90AE" font-size="7" font-family="JetBrains Mono">CRITICAL</text>
+                  <rect x="68" y="206" width="7" height="7" rx="1" fill="rgba(255,187,0,0.7)"/><text x="79" y="213" fill="#7A90AE" font-size="7" font-family="JetBrains Mono">HIGH</text>
+                  <rect x="112" y="206" width="7" height="7" rx="1" fill="rgba(0,207,255,0.6)"/><text x="123" y="213" fill="#7A90AE" font-size="7" font-family="JetBrains Mono">MEDIUM</text>
+                  <rect x="176" y="206" width="7" height="7" rx="1" fill="rgba(0,229,160,0.6)"/><text x="187" y="213" fill="#7A90AE" font-size="7" font-family="JetBrains Mono">LOW</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="g-col">
+            <div class="card">
+              <div class="ch"><div class="ct">12hr Trend</div><span class="ctag">INCIDENTS</span></div>
+              <div class="cb">
+                <div class="spark" id="spk"></div>
+                <div style="display:flex;justify-content:space-between;margin-top:5px;"><span style="font-size:9px;color:var(--t3);font-family:var(--fm);">06:00</span><span style="font-size:9px;color:var(--t3);font-family:var(--fm);">NOW</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><div class="ct">Response Time</div></div>
+              <div class="cb">
+                <div class="br"><span class="bn">0–2 min</span><div class="bt"><div class="bf" style="width:60%;background:var(--green)"></div></div><span class="bv">60%</span></div>
+                <div class="br"><span class="bn">2–5 min</span><div class="bt"><div class="bf" style="width:28%;background:var(--ice)"></div></div><span class="bv">28%</span></div>
+                <div class="br"><span class="bn">&gt;5 min</span><div class="bt"><div class="bf" style="width:12%;background:var(--red)"></div></div><span class="bv">12%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INCIDENTS ── -->
+      <div class="view" id="view-incidents">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="qp" style="border-color:var(--saffron);color:var(--saffron);background:var(--saffron-d);" onclick="filterInc('all',this)">All</button>
+          <button class="qp" onclick="filterInc('critical',this)">🔴 Critical</button>
+          <button class="qp" onclick="filterInc('high',this)">🟡 High</button>
+          <button class="qp" onclick="filterInc('medium',this)">🔵 Medium</button>
+          <button class="qp" onclick="filterInc('low',this)">🟢 Low</button>
+        </div>
+        <div class="card"><div class="ch"><div class="ct">All Active Incidents</div><span class="ctag ctag-r" id="inc-ct">7 ACTIVE</span></div><div id="inc-all"></div></div>
+      </div>
+
+      <!-- ── RESOURCES ── -->
+      <div class="view" id="view-resources">
+        <div class="g3" style="margin-bottom:14px;">
+          <div class="card"><div class="ch"><div class="ct">🚑 Ambulances</div><span class="ctag ctag-g">6/8 READY</span></div><div id="r-amb"></div></div>
+          <div class="card"><div class="ch"><div class="ct">👮 Police</div><span class="ctag ctag-g">10/14 READY</span></div><div id="r-pol"></div></div>
+          <div class="card"><div class="ch"><div class="ct">🚒 Fire Brigade</div><span class="ctag ctag-g">4/6 READY</span></div><div id="r-fire"></div></div>
+        </div>
+        <div class="card"><div class="ch"><div class="ct">🏥 Medical Posts & Command</div></div><div id="r-med"></div></div>
+      </div>
+
+      <!-- ── REPORT ── -->
+      <div class="view" id="view-report">
+        <div class="g2e">
+          <div class="card">
+            <div class="ch"><div class="ct">Report Incident</div><span class="ctag">FIELD OFFICER</span></div>
+            <div class="cb" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="fg"><label class="fl">Incident Type</label><select class="fs" id="f-type"><option>Medical Emergency</option><option>Crowd Stampede Risk</option><option>Fire / Explosion</option><option>Missing Person</option><option>Lost Child</option><option>Infrastructure Failure</option><option>Drowning</option><option>Security Threat</option><option>Other</option></select></div>
+                <div class="fg"><label class="fl">Zone</label><select class="fs" id="f-zone"><option>Zone A – Triveni Sangam</option><option>Zone B – Mahakaleshwar</option><option>Zone C – Ram Ghat</option><option>Zone D – Brahma Ghat</option><option>Main Gate</option><option>Parking Zone</option></select></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="fg"><label class="fl">Persons Affected</label><input class="fi" id="f-per" type="number" placeholder="e.g. 5"/></div>
+                <div class="fg"><label class="fl">Reporter ID</label><input class="fi" id="f-rep" placeholder="e.g. Officer KR-04"/></div>
+              </div>
+              <div class="fg"><label class="fl">Description</label><textarea class="ft" id="f-desc" placeholder="Describe clearly..."></textarea></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="fg"><label class="fl">Severity</label><select class="fs" id="f-sev"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+                <div class="fg"><label class="fl">Dispatch?</label><select class="fs" id="f-dis"><option>Yes – Immediate</option><option>Standby</option><option>Monitor Only</option></select></div>
+              </div>
+              <button class="btn-submit" onclick="submitReport()">⚡ SUBMIT & AI TRIAGE</button>
+            </div>
+          </div>
+          <div class="card" id="triage-card">
+            <div class="ai-hd"><div class="ai-orb">🧠</div><div><div class="ai-title">AI TRIAGE RESULT</div><div class="ai-sub">Awaiting submission</div></div></div>
+            <div id="triage-body" style="padding:28px 18px;text-align:center;color:var(--t3);font-family:var(--fm);font-size:11px;line-height:2.2;">Submit incident →<br>AI scores & recommends<br>resources instantly</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── AI ASSISTANT ── -->
+      <div class="view-flex" id="view-ai">
+        <div class="card" style="flex:1;display:flex;flex-direction:column;overflow:hidden;margin:0 0 0 0;">
+          <div class="ch">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="ai-orb" style="width:28px;height:28px;font-size:13px;">🤖</div>
+              <div class="ct">AI ASSISTANT</div>
+              <span class="ctag ctag-s">MULTILINGUAL · CLAUDE POWERED</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="font-size:11px;color:var(--t2);font-family:var(--fm);">Responding in:</div>
+              <div style="font-size:11px;font-weight:700;color:var(--saffron);font-family:var(--fm);" id="ai-lang-show">English</div>
+            </div>
+          </div>
+          <div class="qpills">
+            <button class="qp" onclick="sendQ('What are the highest priority incidents right now?')">🔴 Top Priority</button>
+            <button class="qp" onclick="sendQ('Give me a situation report for all active zones.')">📋 Sitrep</button>
+            <button class="qp" onclick="sendQ('Which resources are available for immediate dispatch?')">🚑 Resources</button>
+            <button class="qp" onclick="sendQ('What crowd control measures should we take at Zone A?')">👥 Crowd Control</button>
+            <button class="qp" onclick="sendQ('How should we handle the missing child case?')">🔍 Missing Child</button>
+          </div>
+          <div class="chat-msgs" id="chat-msgs">
+            <div class="cb-wrap"><div class="cbub ai"><span class="ai-tag-sm">KUMBHGUARD AI · READY</span>Namaste! I'm your AI emergency coordinator for <b>Mahakumbh MP 2028</b>. I have real-time awareness of all 7 active incidents, 31 response units, and crowd density across 4 zones.<br><br>Ask me anything — or use the quick buttons above. I'll respond in your selected language 🌐</div></div>
+          </div>
+          <div class="chat-bar">
+            <input class="chat-in" id="chat-in" placeholder="Ask about incidents, resources, zones, dispatch recommendations..." onkeydown="if(event.key==='Enter'&&!event.shiftKey)sendChat()"/>
+            <button class="btn-send" id="bsend" onclick="sendChat()">SEND</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ALERTS ── -->
+      <div class="view" id="view-alerts">
+        <div class="card"><div class="ch"><div class="ct">System Alert Log</div><span class="ctag ctag-r">9 ENTRIES</span></div><div id="alert-log"></div></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+const INC = [
+  {id:'INC-001',title:'Stampede Risk – Triveni Sangam Ghat',type:'Crowd',zone:'Zone A',sev:'critical',score:97,persons:200,time:'08:14',status:'Responding',ai:{sum:'Critical crowd density at Triveni Sangam. AI surge models show 89% escalation probability in under 8 minutes without immediate crowd diversion.',fac:[{n:'Crowd Density',v:84},{n:'Panic Risk',v:72},{n:'Exit Blockage',v:65},{n:'Historical Match',v:90}],res:['🚑 AMB-01','👮 PU-01 + PU-02','📢 PA System','🚧 Barrier Team'],act:'Activate alternate exit Routes B4 and C2. PA broadcast Hindi/English. PU-01 crowd control at Ghat Entry.'}},
+  {id:'INC-002',title:'Cardiac Arrest – Elderly Pilgrim, Male ~70yrs',type:'Medical',zone:'Zone B',sev:'critical',score:94,persons:1,time:'08:22',status:'Dispatched',ai:{sum:'Confirmed cardiac event. CPR by bystander. AED essential. Golden window ~4 minutes before irreversible damage probability exceeds 80%.',fac:[{n:'Medical Urgency',v:96},{n:'Time Critical',v:94},{n:'AED Match',v:88},{n:'Survival Odds',v:68}],res:['🚑 AMB-04 (AED)','👨‍⚕️ Paramedic P3','🏥 Post MP-B'],act:'AMB-04 en route. City Hospital (3.2km) on standby. ETA 6 minutes.'}},
+  {id:'INC-003',title:'Lost Child – Female, ~6 yrs, Pink Dupatta',type:'Missing',zone:'Zone A',sev:'high',score:81,persons:1,time:'08:31',status:'Searching',ai:{sum:'Lost child, high-density zone. AI CCTV facial recognition scan initiated across 48 Zone A cameras. 14% complete.',fac:[{n:'Child Safety',v:88},{n:'Time Elapsed',v:62},{n:'Zone Density',v:78},{n:'CCTV Coverage',v:55}],res:['👮 Search Unit PU-03','📷 CCTV Control Room','📢 PA Broadcast'],act:'PA broadcast active. Description to all 31 units. CCTV AI scan ongoing. Holding point: Medical Post A.'}},
+  {id:'INC-004',title:'Minor Fire – Food Stall, Ram Ghat Market',type:'Fire',zone:'Zone C',sev:'high',score:75,persons:4,time:'08:35',status:'Dispatched',ai:{sum:'Fire limited to 2 stalls. Wind 4km/h SW. Spread risk moderate. 4 persons evacuated. No injuries confirmed.',fac:[{n:'Spread Risk',v:45},{n:'Evacuation Need',v:65},{n:'Injury Risk',v:38},{n:'Containment',v:82}],res:['🚒 FE-01','💧 WT-02','🚑 AMB-02 (standby)'],act:'50m radius clear. FE-01 on scene. Sector C cordoned. Low escalation risk.'}},
+  {id:'INC-005',title:'Overcrowded Bridge – Mahakal Bridge 78%',type:'Infrastructure',zone:'Zone B',sev:'high',score:72,persons:120,time:'08:41',status:'Monitoring',ai:{sum:'IoT sensors: Mahakal Bridge at 78% capacity. Flow 3200/hr vs 2800/hr safe. Structural nominal, crowd panic risk real.',fac:[{n:'Overcapacity',v:78},{n:'Panic Risk',v:55},{n:'Structural',v:22},{n:'Diversion Ease',v:70}],res:['👮 PU-05 + PU-06','📢 PA System','🚧 Barriers'],act:'Divert to Route B7. 2 units for flow management. Sensor monitoring every 2 min.'}},
+  {id:'INC-006',title:'Dehydration Cases – Group of 8 Pilgrims',type:'Medical',zone:'Zone D',sev:'medium',score:55,persons:8,time:'08:47',status:'Medical en-route',ai:{sum:'Mild-moderate dehydration. 38°C ambient. Not critical but requires ORS and heat stroke monitoring.',fac:[{n:'Medical Urgency',v:42},{n:'Heat Risk',v:68},{n:'Escalation',v:35},{n:'ORS Supply',v:90}],res:['💊 Field Medical Kit','👨‍⚕️ On-site Medic','🏥 Post MP-02'],act:'ORS dispatched. On-site medic treating. Monitor for heat stroke. Rest at shade post.'}},
+  {id:'INC-007',title:'Unauthorized Vehicle – Service Road C3',type:'Security',zone:'Zone C',sev:'low',score:32,persons:0,time:'08:53',status:'Noted',ai:{sum:'White pickup, plate MH-14 partial, restricted Zone C3. Likely wrong-route delivery. Low threat.',fac:[{n:'Security Risk',v:28},{n:'Traffic Risk',v:42},{n:'Threat Level',v:18},{n:'Urgency',v:30}],res:['👮 PU-07','📷 CCTV Track'],act:'PU-07 dispatched for verification. CCTV tracking. No escalation expected.'}}
+];
+
+const RES = {
+  amb:[{n:'Ambulance AMB-01',l:'Zone A – Active',s:'dispatched'},{n:'Ambulance AMB-02',l:'Medical Post B',s:'available'},{n:'Ambulance AMB-03',l:'Command Center',s:'available'},{n:'Ambulance AMB-04',l:'Zone B – En Route',s:'dispatched'},{n:'Ambulance AMB-05',l:'Main Entrance',s:'available'},{n:'Ambulance AMB-06',l:'Parking Zone P2',s:'available'},{n:'Ambulance AMB-07',l:'Zone C',s:'dispatched'},{n:'Ambulance AMB-08',l:'Reserve Bay',s:'available'}],
+  pol:[{n:'Police Unit PU-01',l:'Zone A – Ghat',s:'busy'},{n:'Police Unit PU-02',l:'Zone A – Entry',s:'dispatched'},{n:'Police Unit PU-03',l:'Zone A – Search',s:'dispatched'},{n:'Police Unit PU-04',l:'Main Gate',s:'available'},{n:'Police Unit PU-05',l:'Zone C Bridge',s:'available'},{n:'Police Unit PU-06',l:'Zone B',s:'available'},{n:'Police Unit PU-07',l:'Service Road C3',s:'dispatched'},{n:'Police Unit PU-08',l:'Zone D',s:'available'}],
+  fire:[{n:'Fire Engine FE-01',l:'Zone C – On Scene',s:'busy'},{n:'Fire Engine FE-02',l:'Station Base',s:'available'},{n:'Fire Rescue FR-01',l:'Zone B Standby',s:'available'},{n:'Fire Rescue FR-02',l:'Reserve',s:'available'},{n:'Water Tender WT-01',l:'Station Base',s:'available'},{n:'Water Tender WT-02',l:'Zone C Standby',s:'dispatched'}],
+  med:[{n:'Medical Post MP-01',l:'Zone A – Triveni Sangam',s:'busy'},{n:'Medical Post MP-02',l:'Zone B – Mahakaleshwar',s:'available'},{n:'Command Center CC-01',l:'Main Operations Hub',s:'available'},{n:'Rapid Response RR-01',l:'Mobile – Zone A',s:'dispatched'}]
+};
+
+const ALERTS = [
+  {t:'08:14',m:'AI flagged <b>INC-001</b> CRITICAL – crowd density 84% Triveni Sangam.',type:'alert'},
+  {t:'08:15',m:'AI auto-dispatched 3 police units + AMB-01 to Zone A.',type:'ai'},
+  {t:'08:22',m:'INC-002 cardiac scored 94/100. AED + AMB-04 dispatched.',type:'ai'},
+  {t:'08:30',m:'Zone B crossed 60% density threshold. Yellow alert issued.',type:'alert'},
+  {t:'08:31',m:'Missing child <b>INC-003</b> – CCTV AI facial scan across 48 cameras.',type:'ai'},
+  {t:'08:35',m:'Fire Zone C confirmed. FE-01 dispatched. Perimeter secured.',type:'alert'},
+  {t:'08:42',m:'Mahakal Bridge 78% capacity. AI recommends Route B7 diversion.',type:'ai'},
+  {t:'08:47',m:'Medical team deployed Brahma Ghat. Dehydration cases attended.',type:'ok'},
+  {t:'08:54',m:'All systems nominal. Next AI density scan in 90 seconds.',type:'sys'}
+];
+
+// ══════════════════════════════════════
+// LANGUAGE STATE
+// ══════════════════════════════════════
+let currentLang = { code:'en', name:'English', flag:'🇬🇧' };
+
+const LANG_SYSTEM_PROMPTS = {
+  en: 'Respond in English.',
+  hi: 'Respond in Hindi (हिन्दी). Use Devanagari script.',
+  mr: 'Respond in Marathi (मराठी). Use Devanagari script.',
+  gu: 'Respond in Gujarati (ગુજરાતી).',
+  bn: 'Respond in Bengali (বাংলা).',
+  ta: 'Respond in Tamil (தமிழ்).',
+  te: 'Respond in Telugu (తెలుగు).',
+  ur: 'Respond in Urdu (اردو). Use Nastaliq script where possible.'
+};
+
+function pickLang(el) {
+  document.querySelectorAll('#tour-lang-grid .lang-opt').forEach(e => e.classList.remove('picked'));
+  el.classList.add('picked');
+  const lang = el.dataset.lang;
+  const name = el.dataset.name;
+  const flag = el.dataset.flag;
+  applyLang(lang, name, flag);
+}
+
+function setLang(el) {
+  document.querySelectorAll('.lang-opt-item').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  const lang = el.dataset.lang;
+  const flag = el.dataset.flag;
+  const name = el.children[1].textContent;
+  applyLang(lang, name, flag);
+  document.getElementById('lang-drop').classList.remove('open');
+}
+
+function applyLang(code, name, flag) {
+  currentLang = { code, name, flag };
+  document.getElementById('sb-flag').textContent = flag;
+  document.getElementById('sb-lang').textContent = name;
+  const show = document.getElementById('ai-lang-show');
+  if(show) show.textContent = name;
+}
+
+function toggleLangDrop() {
+  document.getElementById('lang-drop').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  if(!e.target.closest('.lang-selector')) document.getElementById('lang-drop').classList.remove('open');
+});
+
+// ══════════════════════════════════════
+// TOUR
+// ══════════════════════════════════════
+let tourStep = 0;
+const TOUR_PAGES = 4;
+
+function tourNext() {
+  if(tourStep < TOUR_PAGES - 1) {
+    tourStep++;
+    updateTour();
+  } else {
+    closeTour();
+  }
+}
+
+function updateTour() {
+  document.querySelectorAll('.tour-page').forEach((p,i) => p.classList.toggle('active', i === tourStep));
+  document.querySelectorAll('.tour-step-tab').forEach((t,i) => t.classList.toggle('active', i === tourStep));
+  document.querySelectorAll('.tour-dot').forEach((d,i) => d.classList.toggle('active', i === tourStep));
+  const btn = document.getElementById('tour-next-btn');
+  btn.textContent = tourStep === TOUR_PAGES - 1 ? '🚀 Launch Platform' : 'Next →';
+}
+
+document.querySelectorAll('.tour-step-tab').forEach((tab, i) => {
+  tab.addEventListener('click', () => { tourStep = i; updateTour(); });
+});
+
+function closeTour() {
+  document.getElementById('tour-overlay').style.animation = 'none';
+  document.getElementById('tour-overlay').style.opacity = '0';
+  document.getElementById('tour-overlay').style.transition = 'opacity 0.4s ease';
+  setTimeout(() => {
+    document.getElementById('tour-overlay').style.display = 'none';
+    const app = document.getElementById('app');
+    app.classList.add('visible');
+    renderFeed(); renderSpark();
+    setTimeout(() => {
+      document.getElementById('notif').classList.add('show');
+      setTimeout(() => document.getElementById('notif').classList.remove('show'), 6000);
+    }, 1500);
+  }, 400);
+}
+
+// ══════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════
+function incHTML(list) {
+  return list.map((inc, i) => `
+    <div class="inc ${i===0?'sel':''}" onclick="selInc('${inc.id}',this)">
+      <div class="sev-pill s-${inc.sev}">${inc.sev.toUpperCase()}</div>
+      <div class="inc-body">
+        <div class="inc-t">${inc.title}</div>
+        <div class="inc-m"><span>📍 ${inc.zone}</span><span>⏱ ${inc.time}</span><span>👥 ${inc.persons>0?inc.persons+' affected':'No injuries'}</span><span style="color:var(--t3)">${inc.status}</span></div>
+      </div>
+      <div class="ai-score-wrap">
+        <div class="ai-sn" style="color:${inc.score>79?'var(--red)':inc.score>59?'var(--amber)':'var(--green)'}">${inc.score}</div>
+        <div class="ai-sl">AI SCORE</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderFeed() {
+  const el = document.getElementById('inc-feed');
+  if(el) { el.innerHTML = incHTML(INC); selInc('INC-001', null, true); }
+}
+function renderAllInc(f='all') {
+  const el = document.getElementById('inc-all');
+  if(!el) return;
+  const list = f==='all' ? INC : INC.filter(i=>i.sev===f);
+  el.innerHTML = incHTML(list);
+  document.getElementById('inc-ct').textContent = list.length + ' ACTIVE';
+}
+function filterInc(f, btn) {
+  document.querySelectorAll('.qp').forEach(b => { b.style.borderColor=''; b.style.color=''; b.style.background=''; });
+  if(btn) { btn.style.borderColor='var(--saffron)'; btn.style.color='var(--saffron)'; btn.style.background='var(--saffron-d)'; }
+  renderAllInc(f);
+}
+
+function selInc(id, el, silent=false) {
+  document.querySelectorAll('.inc').forEach(i => i.classList.remove('sel'));
+  if(el) el.classList.add('sel');
+  const inc = INC.find(i=>i.id===id); if(!inc) return;
+  const a = inc.ai;
+  const panel = document.getElementById('ai-panel'); if(!panel) return;
+  panel.innerHTML = `
+    <div class="ai-sec">
+      <div class="sl">Incident</div>
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:4px;">${inc.title}</div>
+      <div style="font-size:10px;font-family:var(--fm);color:var(--t2);">${inc.id} · ${inc.zone} · ${inc.time}</div>
+    </div>
+    <div class="ai-sec">
+      <div class="sl">AI Assessment</div>
+      <div class="ai-sum">${a.sum}</div>
+    </div>
+    <div class="ai-sec">
+      <div class="sl">Risk Factor Analysis</div>
+      ${a.fac.map(f=>`<div class="br"><span class="bn">${f.n}</span><div class="bt"><div class="bf" style="width:${f.v}%;background:${f.v>75?'var(--red)':f.v>50?'var(--amber)':'var(--ice)'}"></div></div><span class="bv">${f.v}</span></div>`).join('')}
+    </div>
+    <div class="ai-sec">
+      <div class="sl">Recommended Resources</div>
+      <div class="chips">${a.res.map(r=>`<span class="chip">${r}</span>`).join('')}</div>
+    </div>
+    <div class="ai-sec">
+      <div class="sl">AI Action Plan</div>
+      <div class="act-txt">${a.act}</div>
+    </div>
+    <div style="padding:12px 18px;">
+      <button class="btn-dispatch" id="db-${inc.id}" onclick="dispatch('${inc.id}')">⚡ DISPATCH RESOURCES</button>
+    </div>`;
+}
+
+function dispatch(id) {
+  const btn = document.getElementById('db-'+id); if(!btn) return;
+  btn.textContent = '✅ DISPATCHED — UNITS EN ROUTE';
+  btn.classList.add('done');
+  setTimeout(()=>{ btn.textContent='⚡ DISPATCH RESOURCES'; btn.classList.remove('done'); }, 4000);
+}
+
+function renderResources() {
+  const icons = {amb:'🚑',pol:'👮',fire:'🚒',med:'🏥'};
+  const bgc = {available:'rgba(0,229,160,0.1)',dispatched:'rgba(255,187,0,0.1)',busy:'rgba(255,51,85,0.08)'};
+  ['amb','pol','fire','med'].forEach(k => {
+    const el = document.getElementById('r-'+k); if(!el) return;
+    el.innerHTML = RES[k].map(r=>`
+      <div class="rr">
+        <div class="r-ico" style="background:${bgc[r.s]}">${icons[k]}</div>
+        <div><div class="r-name">${r.n}</div><div class="r-loc">${r.l}</div></div>
+        <div class="r-tag rt-${r.s[0]}">${r.s.toUpperCase()}</div>
+      </div>`).join('');
+  });
+}
+
+function renderAlerts() {
+  const el = document.getElementById('alert-log'); if(!el) return;
+  el.innerHTML = ALERTS.map(a=>`
+    <div class="log-r">
+      <span class="log-t">${a.t}</span>
+      <span class="log-ty lt-${a.type}">${{alert:'ALERT',ai:'AI',sys:'SYS',ok:'OK'}[a.type]}</span>
+      <span class="log-m">${a.m}</span>
+    </div>`).join('');
+}
+
+function renderSpark() {
+  const data = [2,3,1,4,3,2,5,6,4,7,5,7];
+  const mx = Math.max(...data);
+  const el = document.getElementById('spk'); if(!el) return;
+  el.innerHTML = data.map(v=>`<div class="sb" style="height:${Math.round((v/mx)*68)}px;background:${v>5?'var(--red)':v>3?'var(--amber)':'var(--ice)'}"></div>`).join('');
+}
+
+// ══════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════
+const TITLES = {dashboard:'OPERATIONS DASHBOARD',incidents:'LIVE INCIDENTS',resources:'RESOURCE COORDINATION',report:'REPORT INCIDENT',ai:'AI ASSISTANT',alerts:'ALERT LOG'};
+
+function goto(id, navEl) {
+  document.querySelectorAll('.view,.view-flex').forEach(v => { v.classList.remove('active'); });
+  const v = document.getElementById('view-'+id);
+  if(v) v.classList.add('active');
+  document.getElementById('pgtitle').textContent = TITLES[id] || id.toUpperCase();
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
+  if(navEl) navEl.classList.add('active');
+  if(id==='resources') renderResources();
+  if(id==='alerts') renderAlerts();
+  if(id==='incidents') renderAllInc();
+}
+
+// ══════════════════════════════════════
+// REPORT
+// ══════════════════════════════════════
+function submitReport() {
+  const type = document.getElementById('f-type').value;
+  const zone = document.getElementById('f-zone').value;
+  const per = document.getElementById('f-per').value||'?';
+  const desc = document.getElementById('f-desc').value;
+  const sev = document.getElementById('f-sev').value.toLowerCase();
+  const sm = {critical:82+Math.floor(Math.random()*15),high:62+Math.floor(Math.random()*15),medium:40+Math.floor(Math.random()*20),low:15+Math.floor(Math.random()*20)};
+  const score = sm[sev];
+  const rm = {'Medical Emergency':['🚑 Ambulance','👨‍⚕️ Paramedic','🏥 Medical Post'],'Crowd Stampede Risk':['👮 Police x3','📢 PA System','🚧 Barriers','🚑 AMB'],'Fire / Explosion':['🚒 Fire Engine','💧 Water Tender','🚑 AMB','👮 Police'],'Lost Child':['👮 Search Unit','📷 CCTV AI','📢 PA']};
+  const am = {'Medical Emergency':'Deploy paramedic immediately. Assess ABCs. Hospital on standby.','Crowd Stampede Risk':'Crowd dispersal. Emergency exits opened. PA broadcast active.','Fire / Explosion':'100m radius evacuated. Fire unit dispatched. Gas isolated.','Lost Child':'PA broadcast. CCTV AI scan launched. Holding area at MP-A.'};
+  const res = rm[type]||['👮 Police','🚑 AMB'];
+  const act = am[type]||'Unit dispatched for assessment.';
+  const conf = 88+Math.floor(Math.random()*10);
+  document.getElementById('triage-body').innerHTML = `
+    <div class="ai-sec">
+      <div class="sl">AI Priority Score</div>
+      <div style="display:flex;align-items:center;gap:16px;margin-top:6px;">
+        <div style="font-family:var(--fh);font-size:60px;font-weight:900;color:${score>75?'var(--red)':score>55?'var(--amber)':'var(--green)'};">${score}</div>
+        <div><div class="sev-pill s-${sev}" style="display:inline-block;margin-bottom:8px;">${sev.toUpperCase()}</div><div style="font-size:11px;color:var(--t3);font-family:var(--fm);margin-top:4px;">Confidence: ${conf}%</div></div>
+      </div>
+    </div>
+    <div class="ai-sec"><div class="sl">Resources</div><div class="chips">${res.map(r=>`<span class="chip">${r}</span>`).join('')}</div></div>
+    <div class="ai-sec"><div class="sl">AI Action Plan</div><div class="act-txt">${act}</div></div>
+    ${desc?`<div class="ai-sec"><div class="sl">Field Notes</div><div class="ai-sum">${desc}</div></div>`:''}
+    <div style="padding:12px 18px;"><button class="btn-dispatch" onclick="this.textContent='✅ DISPATCHED';this.classList.add('done')">⚡ DISPATCH NOW</button></div>`;
+  INC.unshift({id:'INC-'+(INC.length+1).toString().padStart(3,'0'),title:type+' – '+zone,type,zone:zone.split('–')[0].trim(),sev,score,persons:parseInt(per)||1,time:new Date().toTimeString().slice(0,5),status:'Triaged',ai:{sum:act,fac:[{n:'AI Score',v:score}],res,act}});
+  document.getElementById('kpi-inc').textContent = INC.length;
+  document.getElementById('nb-inc').textContent = INC.filter(i=>['critical','high'].includes(i.sev)).length;
+}
+
+// ══════════════════════════════════════
+// AI CHAT (REAL CLAUDE API)
+// ══════════════════════════════════════
+const AI_CTX = `You are KumbhGuard AI, the emergency response coordinator for Mahakumbh Madhya Pradesh 2028 in Ujjain, India. 10+ million pilgrims attend.
+
+LIVE STATUS:
+- Active Incidents: 7
+- INC-001 CRITICAL (Score 97): Stampede risk, Triveni Sangam, Zone A, 200 people. Response deployed.
+- INC-002 CRITICAL (Score 94): Cardiac arrest, elderly male ~70, Zone B. AMB-04 dispatched.
+- INC-003 HIGH (Score 81): Lost child ~6yrs, Zone A. CCTV scan 14% complete.
+- INC-004 HIGH (Score 75): Minor fire, food stalls, Zone C. FE-01 on scene.
+- INC-005 HIGH (Score 72): Mahakal Bridge 78% capacity, Zone B. Monitoring.
+- INC-006 MEDIUM (Score 55): Dehydration x8, Zone D. Medical en route.
+- INC-007 LOW (Score 32): Unauthorized vehicle, Zone C. PU-07 dispatched.
+Resources: 23/31 units available. Avg response: 4.2 min. AI accuracy: 96%.
+Zone A: 84% CRITICAL | Zone B: 67% HIGH | Zone C: 45% MEDIUM | Zone D: 22% LOW`;
+
+let history = [];
+
+async function sendChat() {
+  const inp = document.getElementById('chat-in');
+  const msg = inp.value.trim(); if(!msg) return;
+  inp.value = '';
+  addBub(msg, 'user');
+  history.push({role:'user', content: msg});
+  await aiReply();
+}
+function sendQ(msg) { document.getElementById('chat-in').value = msg; sendChat(); }
+
+function addBub(text, role) {
+  const c = document.getElementById('chat-msgs');
+  const w = document.createElement('div');
+  w.className = 'cb-wrap' + (role==='user'?' user':'');
+  const b = document.createElement('div');
+  b.className = 'cbub ' + role;
+  if(role==='ai') {
+    b.innerHTML = `<span class="ai-tag-sm">KUMBHGUARD AI · ${currentLang.name.toUpperCase()}</span>${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}`;
+  } else { b.textContent = text; }
+  w.appendChild(b);
+  c.appendChild(w);
+  c.scrollTop = c.scrollHeight;
+  return b;
+}
+
+function addTyping() {
+  const c = document.getElementById('chat-msgs');
+  const w = document.createElement('div');
+  w.className = 'cb-wrap'; w.id = 'typing';
+  w.innerHTML = `<div class="cbub ai"><span class="ai-tag-sm">KUMBHGUARD AI</span><div class="typing-bub"><span></span><span></span><span></span></div></div>`;
+  c.appendChild(w); c.scrollTop = c.scrollHeight;
+}
+
+async function aiReply() {
+  const btn = document.getElementById('bsend');
+  btn.disabled = true; btn.textContent = '...';
+  addTyping();
+  const langInstr = LANG_SYSTEM_PROMPTS[currentLang.code] || 'Respond in English.';
+  const systemPrompt = AI_CTX + '\n\n' + langInstr + '\n\nBe concise, professional, and action-oriented. Use bullet points for lists.';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: history
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Unable to process. Please try again.';
+    document.getElementById('typing')?.remove();
+    addBub(reply, 'ai');
+    history.push({role:'assistant', content: reply});
+  } catch(e) {
+    document.getElementById('typing')?.remove();
+    addBub('⚠️ AI connection unavailable. All dashboard features work offline. Use the pre-loaded incident data for coordination.', 'ai');
+  }
+  btn.disabled = false; btn.textContent = 'SEND';
+}
+
+// ══════════════════════════════════════
+// CLOCK + CROWD SIMULATION
+// ══════════════════════════════════════
+function tick() {
+  const n = new Date();
+  document.getElementById('clk').textContent = n.toTimeString().slice(0,8);
+  document.getElementById('dt').textContent = n.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const density = Math.round(80 + Math.sin(n.getTime()/12000)*6);
+  document.getElementById('cd').textContent = density + '%';
+}
+setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>
